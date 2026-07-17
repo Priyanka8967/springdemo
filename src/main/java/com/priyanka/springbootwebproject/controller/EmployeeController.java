@@ -1,6 +1,7 @@
 package com.priyanka.springbootwebproject.controller;
 
 import com.priyanka.springbootwebproject.dto.EmployeeDto;
+import com.priyanka.springbootwebproject.exception.ResourceNotFound;
 import com.priyanka.springbootwebproject.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @RestController
@@ -22,10 +24,10 @@ public class EmployeeController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeDto> getEmployeeDetail(@PathVariable int id){
+    public ResponseEntity<EmployeeDto> getEmployeeDetail(@PathVariable int id) throws ResourceNotFound {
         Optional<EmployeeDto> employeeDto =  employeeService.getEmpDetails(id);
         return employeeDto.map(emp -> ResponseEntity.ok(emp))
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(()-> new ResourceNotFound("Resource not found"));
 
         //        if(employeeDto==null)
 //            return ResponseEntity.notFound().build();
