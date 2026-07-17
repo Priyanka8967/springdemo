@@ -15,13 +15,16 @@ import java.util.stream.StreamSupport;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFound.class)
-    public ResponseEntity<ApiError> resourceNotFound(ResourceNotFound ex){
+    public ResponseEntity<ApiResponse<?>> resourceNotFound(ResourceNotFound ex){
         ApiError apiError = ApiError
                 .builder()
-                .status(StatusCode.FAILED)
-                .statusCode(StatusCode.FAILED.getCode())
+                .status(StatusCode.NOT_FOUND)
+                .statusCode(StatusCode.NOT_FOUND.getCode())
                 .message(ex.getMessage())
                 .build();
-        return new ResponseEntity<>(apiError, HttpStatus.valueOf(StatusCode.FAILED.getCode()));
+        return buildErrorResponseEntity(apiError);
+    }
+    private ResponseEntity<ApiResponse<?>> buildErrorResponseEntity(ApiError apiError) {
+        return new ResponseEntity<>(new ApiResponse<>(apiError), HttpStatus.NOT_FOUND);
     }
 }
