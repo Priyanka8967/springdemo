@@ -28,10 +28,6 @@ public class EmployeeController {
         Optional<EmployeeDto> employeeDto =  employeeService.getEmpDetails(id);
         return employeeDto.map(emp -> ResponseEntity.ok(emp))
                 .orElseThrow(()-> new ResourceNotFound("Resource not found"));
-
-        //        if(employeeDto==null)
-//            return ResponseEntity.notFound().build();
-//        return ResponseEntity.ok(employeeDto);
     }
 
     @GetMapping()
